@@ -129,7 +129,14 @@ def KVaftergeneration(model, input_ids, max_tokens_to_generate, tokenizer, tempe
         for i in range(max_tokens_to_generate):
 
             if i == 0:
-                outputs = model(generated_tokens, use_cache=True)
+                if past_key_values is not None:
+                    outputs = model(
+                        generated_tokens[:, -1:], 
+                        past_key_values=past_key_values, 
+                        use_cache=True
+                    )
+                else:
+                    outputs = model(generated_tokens, use_cache=True)
             else:   
                 outputs = model(
                     generated_tokens[:, -1:], 
@@ -138,7 +145,7 @@ def KVaftergeneration(model, input_ids, max_tokens_to_generate, tokenizer, tempe
                 )
 
             past_key_values = outputs.past_key_values
-
+            # print("Curr Tok: ", generated_tokens.size(), " K size: ", past_key_values.layers[0].keys.shape)
             next_token_logits = outputs.logits[:, -1, :]
 
             if temperature > 0:
@@ -176,17 +183,26 @@ def KVaftergeneration(model, input_ids, max_tokens_to_generate, tokenizer, tempe
             #     keepdim=True
             # )
 
-    outputs = model(
-                generated_tokens[:, -1:], 
-                past_key_values=past_key_values, 
-                use_cache=True
-            )
+    # outputs = model(
+    #             generated_tokens[:, -1:], 
+    #             past_key_values=past_key_values, 
+    #             use_cache=True
+    #         )
 
+    all_keys = []
+    all_values = []
     
-    layer0 = outputs.past_key_values.layers[0]
-    k = layer0.keys
-    v = layer0.values
-    return k, v, generated_tokens
+    for layer_cache in outputs.past_key_values.layers:
+        all_keys.append(layer_cache.keys)   
+        all_values.append(layer_cache.values)
+
+
+    k = torch.stack(all_keys, dim=0)
+    v = torch.stack(all_values, dim=0)
+    # print(k.shape)
+    # print(v.shape)
+    # print(generated_tokens.shape)
+    return k,v, generated_tokens
 
 def pad_kv_to_same_length(a, b):
     target_len = max(a.shape[2], b.shape[2])
@@ -266,6 +282,9 @@ def AI(model, input_ids, max_tokens_to_generate, tokenizer, temperature=0.7, top
                 
     return generated_tokens
 
+def sync_all_gpus():
+    torch.cuda.synchronize("cuda:0")
+    torch.cuda.synchronize("cuda:1")
 
 tokenizersh = AutoTokenizer.from_pretrained("TinyLlama/TinyLlama-1.1B-Chat-v1.0") 
 configsinglehead = LlamaConfig(
@@ -280,8 +299,7 @@ configsinglehead = LlamaConfig(
 
 modelsinglehead = LlamaForCausalLM(configsinglehead)
 
-# Qwen/Qwen2.5-7B
-# TinyLlama/TinyLlama-1.1B-Chat-v1.0
+# Qwen/Qwen2.5-7B.
 # meta-llama/Llama-3.1-8B
 #"Qwen/Qwen2.5-1.5B-Instruct
 # "Qwen/Qwen2.5-7B-Instruct
@@ -292,4 +310,4 @@ modelmultihead = AutoModelForCausalLM.from_pretrained(
     modelmultiheadname,
     dtype=torch.float32,
     # device_map="auto"
-)
+).to("cuda:0")
