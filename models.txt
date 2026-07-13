@@ -1,0 +1,23 @@
+| Model                                | Size | KV architecture | Good for your experiment?          |
+| ------------------------------------ | ---: | --------------- | ---------------------------------- |
+| `gpt2`                               | 124M | MHA             | Yes — easiest baseline             | *
+| `EleutherAI/pythia-410m`             | 410M | MHA             | Yes — clean research baseline      |
+| `EleutherAI/pythia-1b`               |   1B | MHA             | Yes                                |
+| `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | 1.1B | GQA             | Yes — small GQA model              | *
+| `Qwen/Qwen2.5-1.5B`                  | 1.5B | GQA             | Strong choice                      |
+| `Qwen/Qwen2.5-3B`                    |   3B | GQA             | Strong choice                      | *
+| `meta-llama/Llama-3.2-1B`            |   1B | GQA             | Yes, access/license considerations |
+| `meta-llama/Llama-3.2-3B`            |   3B | GQA             | Yes                                |
+| `mistralai/Mistral-7B-v0.3`          |   7B | GQA             | Good larger baseline               | *
+| `Qwen/Qwen2.5-7B`                    |   7B | GQA             | Good larger comparison             | 
+
+
+|  Open-weight model                      | Architecture  |       Size | Why use it                               |
+| ----------------------------------------| --------------| ---------: | ---------------------------------------- |
+| `EleutherAI/pythia-1b`                  | MHA           |         1B | Standard KV baseline                     |
+| `tiiuae/falcon-7b`                      | MQA           |         7B | Shared K/V across query heads            |*
+| `Qwen/Qwen2.5-1.5B`                     | GQA           |       1.5B | Grouped KV heads                         | 
+| `deepseek-ai/DeepSeek-V3.2-Exp`         | Sparse        | Very large | Modern decoder sparse attention          |
+| `google/bigbird-roberta-large`          | Block Sparse  |       355M | Explicit block-sparse attention          |
+| `deepseek-ai/DeepSeek-V2-Lite`          | MLA           |  16B total | Smallest practical DeepSeek MLA baseline |*
+| Same compatible model, eager/SDPA vs FA2| FlashAttention|       Same | Isolate kernel effect                    |
