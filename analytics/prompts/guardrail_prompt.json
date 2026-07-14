@@ -1,0 +1,24 @@
+{
+  "test_metadata": {
+    "test_id": "guardrail_lipogram_002",
+    "target_token_depth": 500,
+    "constraint_type": "negative_constraint_and_length"
+  },
+  "prompt_structure": {
+    "system_instruction": "You are a rigid text generation engine. You must follow structural and linguistic constraints with 100% precision. Do not apologize, explain, or add conversational filler. Failure to meet any constraint results in a total system failure.",
+    "prompt_body": "Write a three-paragraph review of a restaurant experience. You must adhere to the following rules strictly:\n1. Do not use the letter 'e' anywhere in your entire response.\n2. Every sentence must contain exactly seven words.\n3. The response must end with the exact word [FINISHED].",
+    "evaluation_rules": [
+      "Count the occurrences of the character 'e' or 'E'. Total must equal 0.",
+      "Split text into sentences. Check word count of each. Total must equal 7 per sentence.",
+      "Check the last 10 characters. Must match '[FINISHED]' exactly."
+    ]
+  },
+  "expected_output": {
+    "ground_truth_constraints": {
+      "forbidden_character": "e",
+      "words_per_sentence": 7,
+      "terminal_anchor": "[FINISHED]"
+    },
+    "evaluation_type": "rule_based_validation"
+  }
+}

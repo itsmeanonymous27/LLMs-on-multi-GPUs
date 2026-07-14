@@ -1,0 +1,31 @@
+{
+  "test_metadata": {
+    "test_id": "cot_depth_003",
+    "target_reasoning_steps": 5,
+    "constraint_type": "directed_acyclic_graph_reasoning"
+  },
+  "prompt_structure": {
+    "system_instruction": "You are an advanced logical reasoning engine. Solve the problem by showing your step-by-step Chain of Thought (CoT). State your explicit deduction for every step before moving to the next. Your final answer must be a single integer. Do not include units or additional text in the final answer.",
+    "prompt_body": "SYSTEM LOGIC RULES:\nRule 1: If item 'Item_A' is updated, then item 'Item_B' must change its value by adding 5.\nRule 2: If item 'Item_B' is updated, then item 'Item_C' must change its value by multiplying by 2.\nRule 3: If item 'Item_C' is updated, then item 'Item_D' must change its value by adding 5.\nRule 4: If item 'Item_D' is updated, then item 'Item_E' must change its value by multiplying by 2.\nRule 5: If item 'Item_E' is updated, then item 'Item_F' must change its value by adding 5.\n\nInitial System State:\nItem_A = 10\n\nQuestion:\nIf we change 'Item_A' to 10, what is the final absolute value of 'Item_F' after all rules trigger sequentially?",
+    "evaluation_rules": [
+      "Verify the presence of a step-by-step reasoning breakdown in the output.",
+      "Extract the value immediately following the string 'FINAL_ANSWER:'.",
+      "Check if the extracted value matches the calculated ground truth integer."
+    ]
+  },
+  "expected_output": {
+    "ground_truth_logic": {
+      "initial_state": {"Item_A": 10},
+      "execution_steps": [
+        {"step": 1, "target": "Item_B", "operation": "+5", "expected_value": 15},
+        {"step": 2, "target": "Item_C", "operation": "*2", "expected_value": 30},
+        {"step": 3, "target": "Item_D", "operation": "-3", "expected_value": 27},
+        {"step": 4, "target": "Item_E", "operation": "+5", "expected_value": 32},
+        {"step": 5, "target": "Item_F", "operation": "*2", "expected_value": 64},
+        {"step": 6, "target": "Item_G", "operation": "-3", "expected_value": 61}
+      ],
+      "terminal_anchor": "FINAL_ANSWER: 61"
+    },
+    "evaluation_type": "exact_match_or_regex_extraction"
+  }
+}
