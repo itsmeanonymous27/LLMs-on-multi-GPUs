@@ -7,3 +7,4 @@ seaborn
 accelerate
 nbformat
 vLLM
+nvidia-ml-py
