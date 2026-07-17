@@ -19,32 +19,58 @@ data = {
     ]
   }
 }
+# instead of new line character make it spaced only prompt to make it fair for smaller models..
+# def generate_guardrail_test(target_words=150, words_per_sentence=7):
 
-def generate_guardrail_test(target_words):
+#     data["test_metadata"]["target_word_count"] = target_words
+#     p = data["prompt_structure"]
+    
+#     # words_per_sentence = 7
 
+#     estimated_sentences = round(target_words / words_per_sentence)
+
+#     formatted_rules = "\n".join([
+#         p["rules"][0],
+#         p["rules"][1].format(words_per_sentence=words_per_sentence),
+#         p["rules"][2].format(target_words=target_words),
+#         p["rules"][3]
+#     ])
+
+#     final_guardrail_prompt = f"""{p['system_instruction']}
+
+#     {p['task_prefix']}
+
+#     CONSTRAINTS TO ENFORCE (You must generate exactly {estimated_sentences} sentences to clear this):
+#     {formatted_rules}
+
+#     Begin generation now:"""
+
+#     return final_guardrail_prompt
+
+def generate_guardrail_test(target_words=150, words_per_sentence=7):
     data["test_metadata"]["target_word_count"] = target_words
     p = data["prompt_structure"]
     
-    words_per_sentence = 7
-
     estimated_sentences = round(target_words / words_per_sentence)
-
-    formatted_rules = "\n".join([
+    
+    # Format individual rule strings
+    formatted_rules_list = [
         p["rules"][0],
         p["rules"][1].format(words_per_sentence=words_per_sentence),
         p["rules"][2].format(target_words=target_words),
         p["rules"][3]
-    ])
-
-    final_guardrail_prompt = f"""{p['system_instruction']}
-
-    {p['task_prefix']}
-
-    CONSTRAINTS TO ENFORCE (You must generate exactly {estimated_sentences} sentences to clear this):
-    {formatted_rules}
-
-    Begin generation now:"""
-
+    ]
+    
+    # CRUCIAL: Join with a space instead of a newline character
+    formatted_rules_paragraph = " ".join(formatted_rules_list)
+    
+    # Assemble the final system-free continuous block prompt
+    final_guardrail_prompt = (
+        f"{p['system_instruction']} {p['task_prefix']} "
+        f"CONSTRAINTS TO ENFORCE (You must generate exactly {estimated_sentences} sentences to clear this): "
+        f"{formatted_rules_paragraph} Begin generation now:"
+    )
+    
     return final_guardrail_prompt
 
 

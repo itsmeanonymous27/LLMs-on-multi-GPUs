@@ -15,7 +15,7 @@ reasoning_data = {
   }
 }
 
-def generate_reasoning_test(steps):
+def generate_cotlogic_test(steps):
     reasoning_data["test_metadata"]["target_reasoning_steps"] = steps
     p = reasoning_data["prompt_structure"]
     
