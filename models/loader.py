@@ -5,36 +5,28 @@ from transformers import (
     AutoConfig
 )
 
-from models.registry import MODELS
-
 
 def load_model(model_name, device="cuda:0", dtype=torch.float16):
 
-    if model_name not in MODELS:
-        raise ValueError(f"Unknown model: {model_name}")
-
-    model_id = MODELS[model_name]
+    model_id = model_name
 
     print(f"Loading {model_name}...")
     print(f"HuggingFace ID: {model_id}")
 
     config = AutoConfig.from_pretrained(
-        model_id,
-        trust_remote_code=True
+        model_id
     )
 
     tokenizer = AutoTokenizer.from_pretrained(
-        model_id,
-        trust_remote_code=True
+        model_id
     )
 
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        torch_dtype=dtype,
-        trust_remote_code=True
+        dtype=dtype,
+        device_map=device
     )
 
-    model.to(device)
     model.eval()
 
     print(f"{model_name} loaded successfully!\n")

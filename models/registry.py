@@ -4,5 +4,5 @@ MODELS = {
     "qwen":"Qwen/Qwen2.5-3B-Instruct",
     "mistral":"mistralai/Mistral-7B-Instruct-v0.3",
     "falcon":"tiiuae/falcon-7b-instruct",
-    "deepseek":"deepseek-ai/DeepSeek-V2-Lite"
+    # "deepseek":"deepseek-ai/DeepSeek-V2-Lite"
 }
