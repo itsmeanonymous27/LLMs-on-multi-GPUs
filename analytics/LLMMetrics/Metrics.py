@@ -39,7 +39,19 @@ for [model_acronym, model_name] in MODELS.items():
     print("="*60)
 
     try:
+
         model, tokenizer, config = load_model(model_name)
+        
+        warmup_prompt = "Write three sentences about Artificial Intelligence."
+
+        _ = benchmark_model(
+            model,
+            tokenizer,
+            warmup_prompt,
+            max_new_tokens=5
+        )
+
+
         for test_name, prompt in tests.items():
             print(test_name)
 
@@ -81,3 +93,10 @@ for [model_acronym, model_name] in MODELS.items():
         except Exception as e:
             print(f"Failed to clear hard drive cache: {e}")
         print("="*60)
+
+df = pd.DataFrame(results)
+
+df.to_csv(
+    "results/benchmark_results.csv",
+    index=False
+)
