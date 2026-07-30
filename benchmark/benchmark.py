@@ -19,7 +19,7 @@ def benchmark_model(
 ):
     model.eval()
 
-    torch.cuda.empty_cache()
+    # torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     torch.cuda.synchronize()
 
@@ -83,10 +83,11 @@ def benchmark_model(
 
     decode_times = []
 
+    start = torch.cuda.Event(True)
+    end = torch.cuda.Event(True)
+    
     for _ in range(max_new_tokens - 1):
 
-        start = torch.cuda.Event(True)
-        end = torch.cuda.Event(True)
 
         start.record()
 
