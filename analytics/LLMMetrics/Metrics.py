@@ -42,13 +42,13 @@ for [model_acronym, model_name] in MODELS.items():
 
         model, tokenizer, config = load_model(model_name)
         
-        warmup_prompt = "Write three sentences about Artificial Intelligence."
+        warmup_prompt = "Assume the persona of an expert, highly capable AI assistant. Before answering my questions, take a moment to understand the context, reason step-by-step to evaluate different angles, and check for consistency. Always be clear, concise, and direct. Let me know if a question requires more specific information."
 
         _ = benchmark_model(
             model,
             tokenizer,
             warmup_prompt,
-            max_new_tokens=5
+            max_new_tokens=256
         )
 
 
@@ -65,7 +65,7 @@ for [model_acronym, model_name] in MODELS.items():
             metrics["Model"] = model_name
             metrics["Architecture"] = config.model_type
             metrics["Test"] = test_name
-
+            print(metrics["Prefill Latency (ms)"])
             results.append(metrics)
             
     finally:
