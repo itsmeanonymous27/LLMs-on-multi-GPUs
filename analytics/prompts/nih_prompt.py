@@ -19,6 +19,8 @@ data = {
   }
 }
 
+"[user] : Hi hello"
+
 def generate_nih_test(tokens):
     data["test_metadata"]["target_token_depth"] = tokens
     p = data["prompt_structure"]
