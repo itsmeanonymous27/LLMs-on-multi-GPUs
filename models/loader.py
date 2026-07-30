@@ -30,5 +30,6 @@ def load_model(model_name, device="cuda:0", dtype=torch.float16):
     model.eval()
 
     print(f"{model_name} loaded successfully!\n")
+    print(model.device)
 
     return model, tokenizer, config
