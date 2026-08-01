@@ -39,16 +39,16 @@ def virtual_to_physical(virtual_address: int) -> int:
     return physical_address
 
 
-# Allocate a ctypes integer so its address is unambiguous.
-value = ctypes.c_uint64(12345)
+# # Allocate a ctypes integer so its address is unambiguous.
+# value = ctypes.c_uint64(12345)
 
-virtual_address = ctypes.addressof(value)
+# virtual_address = ctypes.addressof(value)
 
-print(f"Value:            {value.value}")
-print(f"Virtual address:  0x{virtual_address:x}")
+# print(f"Value:            {value.value}")
+# print(f"Virtual address:  0x{virtual_address:x}")
 
-# Force the page to be accessed before reading pagemap.
-value.value += 1
+# # Force the page to be accessed before reading pagemap.
+# value.value += 1
 
-physical_address = virtual_to_physical(virtual_address)
-print(f"Physical address: 0x{physical_address:x}")
+# physical_address = virtual_to_physical(virtual_address)
+# print(f"Physical address: 0x{physical_address:x}")
